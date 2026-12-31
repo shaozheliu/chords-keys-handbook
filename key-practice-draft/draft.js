@@ -54,7 +54,15 @@ const SONGS = {
   A: { title: "出现又离开", line: "现有曲目库里的 A 大调样板。跟本调标准练习谱放在同一页。" },
 };
 
-const CATALOG = [];
+const CATALOG = [
+  {
+    id: "xu-yao-ren-pei",
+    title: "需要人陪",
+    key: "F",
+    pages: 5,
+    dir: "songs/xu-yao-ren-pei",
+  },
+];
 
 const TEXTURES = [
   { id: "block", name: "柱式", left: "每拍根音。", right: "每拍把位全部同时按。" },
@@ -682,7 +690,7 @@ function renderNav() {
     state.view === "key"
       ? `${group.day} · ${state.key} · ${state.mode === "progression" ? "练进行" : "练和弦"}`
       : state.view === "songs"
-        ? "曲目"
+        ? (CATALOG.find((s) => s.id === state.songId)?.title || "曲目")
         : "";
 }
 
@@ -798,10 +806,38 @@ function renderKeyPage() {
 function renderSongsPage() {
   const root = document.querySelector("[data-songs-page]");
   if (!root) return;
-  state.songId = null;
+  const song = CATALOG.find((s) => s.id === state.songId);
+  if (song) {
+    const pages = Array.from({ length: song.pages }, (_, i) => i + 1);
+    root.innerHTML = `
+      <button class="song-back" type="button" data-songs-back>曲目</button>
+      <h1 class="songs-h">${song.title}</h1>
+      <p class="song-meta">${song.key} 大调 · ${song.pages} 页</p>
+      <div class="sheet song-sheet">
+        <div class="song-score">
+          ${pages.map((n) =>
+            `<img class="song-page" src="${song.dir}/page-${n}.svg?v=5" alt="《${song.title}》第 ${n} 页" width="840">`
+          ).join("")}
+        </div>
+      </div>`;
+    return;
+  }
+  const list = state.songKey === "all"
+    ? CATALOG
+    : CATALOG.filter((s) => s.key === state.songKey);
+  if (!list.length) {
+    root.innerHTML = `
+      <h1 class="songs-h">曲目</h1>
+      <p class="empty-songs">还没有曲目。</p>`;
+    return;
+  }
   root.innerHTML = `
     <h1 class="songs-h">曲目</h1>
-    <p class="empty-songs">还没有曲目。</p>`;
+    ${list.map((s) => `
+      <button class="song-row" type="button" data-song-id="${s.id}">
+        <span class="val">${s.title}</span>
+        <span class="unit">${s.key} 大调 · ${s.pages} 页</span>
+      </button>`).join("")}`;
 }
 
 function showView() {
