@@ -2,7 +2,7 @@
 
 > 钢琴弹唱手册：和弦、练习、进行、曲目
 
-在线阅读：[shaozheliu.github.io/chords-keys-cookbook](https://shaozheliu.github.io/chords-keys-cookbook/)
+在线阅读：[shaozheliu.github.io/chords-keys-handbook](https://shaozheliu.github.io/chords-keys-handbook/)
 
 ---
 
