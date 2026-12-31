@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-type="dashboard">
+<head>
+  <meta charset="UTF-8">
+  <base href="key-practice-draft/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>每日练习 · 设计稿</title>
+  <meta name="description" content="先选星期，再选当天的调。十二调在右侧。">
+  <link rel="stylesheet" href="fonts/instrument-sans/font.css">
+  <link rel="stylesheet" href="fonts/figtree/font.css">
+  <link rel="stylesheet" href="draft.css?v=s5">
+</head>
+<body>
+  <a class="skip" href="#main">跳到内容</a>
+
+  <header class="nav">
+    <div class="nav-bar">
+      <a class="brand" href="#/today">钢琴即兴</a>
+      <span class="nav-mark" data-nav-mark></span>
+      <details class="nav-fold">
+        <summary>菜单</summary>
+        <nav class="nav-links" data-nav-links aria-label="主导航"></nav>
+      </details>
+      <nav class="nav-links nav-links-wide" data-nav-links-wide aria-label="主导航"></nav>
+    </div>
+  </header>
+
+  <div class="page">
+    <main id="main">
+      <section class="view" data-view="key" data-key-page aria-label="每日练习"></section>
+
+      <section class="view" data-view="songs" data-songs-page aria-label="曲目"></section>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="foot-meta">
+      <div>设计稿 · 手册 Git 未改</div>
+      <div>先星期，再调 · 页签练和弦 / 练进行</div>
+    </div>
+  </footer>
+
+  <script src="draft.js?v=s5"></script>
+</body>
+</html>
