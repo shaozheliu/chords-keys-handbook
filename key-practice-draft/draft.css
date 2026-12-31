@@ -505,6 +505,18 @@ button {
   letter-spacing: var(--display-tracking);
 }
 
+.songs-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 18px 0 8px;
+}
+
+.songs-keys .key-letter {
+  font-size: 22px;
+  letter-spacing: var(--display-tracking);
+}
+
 .song-back {
   margin: 36px 0 0;
   font-size: 16px;

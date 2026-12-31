@@ -59,6 +59,8 @@ const CATALOG = [
     id: "xu-yao-ren-pei",
     title: "需要人陪",
     key: "F",
+    meter: "4/4",
+    prog: "1645",
     pages: 5,
     dir: "songs/xu-yao-ren-pei",
   },
@@ -803,6 +805,20 @@ function renderKeyPage() {
   `;
 }
 
+function songUnit(song) {
+  return [song.key && `${song.key} 大调`, song.meter, song.prog].filter(Boolean).join(" · ");
+}
+
+function songsKeyFilter() {
+  const keys = [{ id: "all", label: "全部" }, ...CIRCLE.map((k) => ({ id: k, label: k }))];
+  return `
+    <div class="songs-keys" role="tablist" aria-label="调">
+      ${keys.map((k) =>
+        `<button type="button" class="key-letter" data-song-key="${k.id}" aria-current="${k.id === state.songKey}">${k.label}</button>`
+      ).join("")}
+    </div>`;
+}
+
 function renderSongsPage() {
   const root = document.querySelector("[data-songs-page]");
   if (!root) return;
@@ -812,7 +828,7 @@ function renderSongsPage() {
     root.innerHTML = `
       <button class="song-back" type="button" data-songs-back>曲目</button>
       <h1 class="songs-h">${song.title}</h1>
-      <p class="song-meta">${song.key} 大调 · ${song.pages} 页</p>
+      <p class="song-meta">${songUnit(song)} · ${song.pages} 页</p>
       <div class="sheet song-sheet">
         <div class="song-score">
           ${pages.map((n) =>
@@ -825,19 +841,17 @@ function renderSongsPage() {
   const list = state.songKey === "all"
     ? CATALOG
     : CATALOG.filter((s) => s.key === state.songKey);
-  if (!list.length) {
-    root.innerHTML = `
-      <h1 class="songs-h">曲目</h1>
-      <p class="empty-songs">还没有曲目。</p>`;
-    return;
-  }
-  root.innerHTML = `
-    <h1 class="songs-h">曲目</h1>
-    ${list.map((s) => `
+  const rows = list.length
+    ? list.map((s) => `
       <button class="song-row" type="button" data-song-id="${s.id}">
         <span class="val">${s.title}</span>
-        <span class="unit">${s.key} 大调 · ${s.pages} 页</span>
-      </button>`).join("")}`;
+        <span class="unit">${songUnit(s)}</span>
+      </button>`).join("")
+    : `<p class="empty-songs">${state.songKey === "all" ? "还没有曲目。" : "这个调还没有曲目。"}</p>`;
+  root.innerHTML = `
+    <h1 class="songs-h">曲目</h1>
+    ${songsKeyFilter()}
+    ${rows}`;
 }
 
 function showView() {
